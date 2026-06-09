@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: linkedin-scheduler
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: DATA_FILE
+        value: /var/data/posts.json
+      - key: POLL_INTERVAL_MS
+        value: 15000
+      - key: LINKEDIN_VERSION
+        sync: false
+      - key: LINKEDIN_ACCESS_TOKEN
+        sync: false
+      - key: LINKEDIN_AUTHOR_URN
+        sync: false
+    disk:
+      name: linkedin-scheduler-data
+      mountPath: /var/data
+      sizeGB: 1
